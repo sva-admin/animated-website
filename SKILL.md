@@ -5,65 +5,59 @@ description: Build a production-ready animated landing page as one self-containe
 
 # Animated Landing Page
 
-One file. Real motion. Opens with a double click, no build step, no CDN.
+For builds, deliver one `.html` file that opens with a double click. Keep all styles and scripts inline. Make no external requests at runtime. Start with system fonts. Embed a required brand face as a base64 `@font-face` so it works offline.
 
-## The deliverable
-
-A single `.html` file with every style and script inline. No external requests at runtime. Default to a system font stack; only reach for a webfont if the brand needs a specific display face, and then embed it as a base64 `@font-face` so the file still works offline.
-
-## Step 1: get four answers
+## Step 1. Get four answers
 
 Ask all four in one message. Don't start building until you have them.
 
 1. Who lands on this page, and what do they already believe about the problem?
 2. What is the one action the page has to produce, and what URL does it point at?
 3. What single sentence would make that person take the action?
-4. Brand inputs: name, any hex colors you must honor, any logo or photos sitting in the working folder.
+4. Which brand name, colors, logo or local photos should the page use?
 
 If the answer is "you pick", pick. Then state your picks in one line before you write code, so the user can correct you cheaply.
 
-## Step 2: choose the spine
+## Step 2. Choose the story and its movement
 
-Use five to eight modules, in this order. Drop any module you cannot fill with something true.
+Run these checks before composing a new design, redesign or review. Make one distinctive choice drawn from the subject. For a folding map, let one fold open to reveal the route. Keep the route legible in the still version.
 
-- **Hook.** Headline, one-sentence subhead, primary button, one visual that moves.
-- **Proof.** Logos, hard numbers, or two short quotes with real names attached. If none were supplied, cut this module. Do not manufacture it.
-- **Value.** Three or four cards, each a benefit in the reader's words, not a feature in yours.
-- **Mechanism.** Three steps showing how it actually works. This is where skeptics get converted.
-- **Offer.** Pricing cards or one clear offer box. Name the price or name why there isn't one.
-- **Objections.** An accordion answering the four questions a doubtful reader actually asks, not the four that flatter the product.
-- **Close.** The same button as the hook, word for word.
-- **Footer.** Contact, legal, socials.
+- **First view.** Lead with the offer, a clear action and the material that explains it. Skip the pill above the headline, repeated eyebrow labels, decorative section numbers and little dots between words. Number steps only when their order matters.
+- **Voice and type.** Set the headline in a face that fits the language and brand. Avoid default Instrument Serif and one italic word for effect. Trade clipped two-word slogans and filler like `quiet` or `real` for a sentence that explains what the visitor gets.
+- **Art direction.** Take color and texture from the subject. Avoid a cream canvas by habit, blurred hero glows, sparkle icons and decorative dithering. A visible fold already explains how the map moves.
+- **Flow.** Keep a continuous reading path. Show the mechanism in context instead of boxing every benefit, adding colored left borders or repeating three matching icon cards across a row.
+- **Action and motion.** Give buttons clear verbs and reserve arrows for directional actions. Replace pulsing green dots with a verified status in words. Keep sections visible instead of fading each one in on scroll. Concentrate motion on the chosen moment.
+- **Proof.** Use supplied, authorized evidence for claims, prices, quotes, logos and statistics. Omit unsupported modules. Never invent numbers, testimonials or availability.
 
-Hard rule: never invent testimonials, client logos, or statistics. Missing input means a missing module, not a placeholder.
+Document any exception and its specific basis in the brief, language, function, evidence or accessibility. Truthfulness still applies. Judge what visitors see and experience. These checks neither ban words in source nor establish authorship.
+
+Plan five to eight modules from hook through proof, benefits, mechanism, offer and genuine objections. Drop any module that lacks evidence. Repeat the same action at the close. Keep contact, legal and social links compact in the footer.
 
 ## Motion doctrine
 
-Five rules. They are not negotiable, because breaking them is exactly what makes an animated page feel cheap.
-
-1. **Animate `transform` and `opacity` only.** Anything that touches layout (`top`, `height`, `margin`, `width`) runs on the main thread and stutters on a mid-range phone.
-2. **Three motion ideas, maximum.** Pick three, use them consistently, repeat them. A page with nine different entrance effects reads as a demo, not a product.
-3. **Entrances fire once.** Unobserve the element after it reveals. Content that re-animates every time it scrolls past is nauseating on the second pass.
-4. **Respect `prefers-reduced-motion: reduce`.** Under that query, every entrance collapses to its final state instantly, parallax layers freeze, and counters print their final number. The still version must look finished, not broken.
+1. **Animate `transform` and `opacity` only.** Keep layout properties such as `height` fixed during movement to avoid repeated layout work.
+2. **Three motion ideas, maximum.** Use only those that clarify the story or an interaction. A single movement can carry the page.
+3. **Entrances fire once.** Unobserve the element after it reveals. Leave it visible on the return scroll.
+4. **Respect `prefers-reduced-motion: reduce`.** Under that query, every entrance collapses to its final state instantly, parallax layers freeze, and counters print their final number. Check that the still version shows every essential detail.
 5. **Nothing important waits on motion.** Put an inline script in `<head>` that adds a `js` class to `<html>`, and scope every hidden-until-revealed rule to `.js`. If the script never runs, the page is simply a static page that reads correctly.
 
 ## The motion kit
 
-Concrete primitives. Reach for these before inventing anything.
+Choose a primitive only when the story calls for it.
 
-**Reveal on enter.** One `IntersectionObserver` for the whole page, `threshold: 0.15`, `rootMargin: "0px 0px -10% 0px"`. On intersect, add a class and unobserve. Transition `opacity .6s cubic-bezier(.16, 1, .3, 1)` and `transform .6s cubic-bezier(.16, 1, .3, 1)`, starting from `translateY(24px)`.
+**Reveal on enter.** For a meaningful reveal, use one shared `IntersectionObserver` with a 0.15 threshold and a bottom root margin of -10%. Add a class once and unobserve. Keep headings and actions visible throughout.
 
-**Stagger.** Set `style="--i: 0"`, `1`, `2` on siblings and use `transition-delay: calc(var(--i) * 70ms)`. Cap the index at 6 so the last card in a long list never feels abandoned.
+**Stagger.** For an ordered process, delay successive parts with `calc(var(--i) * 70ms)`. Cap the index at 6. Leave unrelated items still.
 
 **Parallax depth.** Prefer CSS scroll-driven animation (`animation-timeline: view()`) and let unsupported browsers show the static layout. If you need a JS fallback, use one `requestAnimationFrame` loop that writes one transform per frame, never a handler per element. Two layers maximum, 80px of travel maximum.
 
-**Counters.** Start only when the stat scrolls into view. Ease out over about 1.2s. Reserve the digit width up front (`font-variant-numeric: tabular-nums`) so the layout doesn't twitch as the number climbs.
+**Counters.** Show the verified value immediately. For changing data, update from the source and reserve width with `font-variant-numeric: tabular-nums`.
 
 **Hover.** 150ms, `translateY(-2px)` plus one shadow step. Wrap it in `@media (hover: hover)` so touch devices don't get stuck in a hover state. Never put information in a hover-only state.
 
 **Sticky moments.** Use `position: sticky` for pinned headlines and section headers. Never hijack the scrollbar with a JS scroll lock.
 
-**Background.** One slow gradient or blob drift, 20s or longer, or nothing at all. Anything faster competes with the copy.
+**Background.** Keep it still unless movement conveys depth or direction needed to understand the subject.
 
 ## Design constraints
 
@@ -76,18 +70,16 @@ Concrete primitives. Reach for these before inventing anything.
 
 ## Build order
 
-Follow it. Skipping to motion first is how pages end up animated and unconvincing.
-
-1. Tokens in `:root`: color, type scale, spacing, radius, shadow, easing.
-2. Semantic HTML with the real copy and zero styling. Read it top to bottom. If it doesn't sell as plain text, fix the copy, not the CSS.
+1. Define color, type scale, spacing, radius, shadow and easing tokens in `:root`.
+2. Read the supplied copy in unstyled semantic HTML. Make the offer and action clear before styling.
 3. Layout and typography. The page should already look good, completely still.
 4. Color, depth, imagery.
 5. Motion, last.
-6. Cut. Remove one section and one animation. The page usually gets better.
+6. Cut any section or effect that distracts from the chosen action.
 
 ## Ship gate
 
-Every line has to pass before you hand the file over.
+Open the rendered page at 360px and desktop width. Repeat all Step 2 checks on load, during scroll, after the key movement and with reduced motion. Follow the action with touch and keyboard. Fix failures, then replay the same path and recheck. For review only, report the affected frame, correction and retest steps without editing or generating a file. If you cannot render it, mark visual checks unverified.
 
 - Opens from `file://` with the network off, and nothing is missing.
 - Readable and clickable with JavaScript disabled.
@@ -100,6 +92,4 @@ Every line has to pass before you hand the file over.
 
 ## Output
 
-Write the file as `landing-<slug>.html` in the working directory.
-
-Then report back three things and nothing more: the file path, the three motion ideas you committed to, and the one element you would A/B test first.
+For a build, write `landing-<slug>.html` in the working directory. Report only the file path, the motion choices and their verification status, and the one element you would A/B test first.
